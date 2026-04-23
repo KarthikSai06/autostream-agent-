@@ -19,6 +19,7 @@
 ## 📋 Table of Contents
 
 - [Overview](#-overview)
+- [Demo Video](#-demo-video)
 - [Agent Capabilities](#-agent-capabilities)
 - [Architecture](#-architecture)
 - [Project Structure](#-project-structure)
@@ -26,6 +27,13 @@
 - [Example Conversation](#-example-conversation)
 - [WhatsApp Deployment](#-whatsapp-deployment-via-webhooks)
 - [Tech Stack](#-tech-stack)
+
+---
+
+## 🎥 Demo Video
+
+Watch the full agent conversation flow, intent detection, and lead capture in action:
+**[Watch Demo Video on YouTube](https://youtu.be/6NICp2xn4qw)**
 
 ---
 
