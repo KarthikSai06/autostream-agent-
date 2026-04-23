@@ -102,7 +102,13 @@ User Message
                                   └──────────────────────────────────────┘
 ```
 
-**State is persisted across all turns** via LangGraph's `MemorySaver` checkpointer, using a `thread_id` to isolate each user session.
+### Architecture Explanation
+
+**LangGraph** was chosen over plain LangChain chains or AutoGen because it provides a typed, stateful graph execution model that is purpose-built for multi-step agentic workflows. Unlike a sequential chain, LangGraph lets each conversation turn enter a clearly defined node — intent classification, greeting, RAG retrieval, or lead capture — while sharing a single persistent state object. This makes the agent's logic transparent, testable, and easy to extend.
+
+The agent is structured as a `StateGraph` with four nodes. Every incoming user message first passes through the **Intent Node**, which uses Gemini 1.5 Flash to classify the message into `greeting`, `product_inquiry`, or `high_intent_lead`. A conditional router then directs execution to the appropriate handler. The **RAG Node** embeds the user query using `sentence-transformers`, searches a local FAISS index built from the AutoStream knowledge base, and injects the retrieved context into the LLM prompt to produce a grounded, accurate response. The **Lead Capture Node** manages a structured multi-step collection flow — Name → Email → Creator Platform — advancing one field per turn and calling `mock_lead_capture()` only once all three values are confirmed.
+
+**State is managed** via LangGraph's `MemorySaver` checkpointer. Each session is identified by a unique `thread_id`. On every turn, LangGraph serialises the full `AgentState` — including conversation history, classified intent, current lead step, and collected lead fields — and restores it at the start of the next turn. This guarantees coherent, context-aware conversations across 5–6+ turns without any manual memory management.
 
 ---
 
